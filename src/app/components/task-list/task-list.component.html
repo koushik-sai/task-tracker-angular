@@ -1,0 +1,17 @@
+<div class="container">
+  <h1>📝 Task Tracker</h1>
+
+  <div class="add-task">
+    <input #taskInput type="text" placeholder="Enter new task" />
+    <button (click)="addTask(taskInput)">Add Task</button>
+  </div>
+
+  <app-task-item
+    *ngFor="let task of tasks"
+    [task]="task"
+    (onToggle)="toggleCompletion($event)"
+    (onDelete)="deleteTask($event)">
+  </app-task-item>
+
+  <p *ngIf="tasks.length === 0">No tasks yet! 🎉</p>
+</div>
